@@ -1,0 +1,33 @@
+{
+  "title": "Multi Switch Device",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Create a multi-switch device",
+        "description": "Select any number of existing switch entities. Each becomes an independent key of one virtual device.",
+        "data": {
+          "name": "Device name",
+          "entities": "Keys"
+        }
+      }
+    },
+    "error": {
+      "no_entities": "Select at least one switch."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edit keys",
+        "description": "Add or remove switches. The integration reloads automatically after saving.",
+        "data": {
+          "name": "Device name",
+          "entities": "Keys"
+        }
+      }
+    },
+    "error": {
+      "no_entities": "Select at least one switch."
+    }
+  }
+}

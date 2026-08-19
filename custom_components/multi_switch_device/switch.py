@@ -52,6 +52,19 @@ class MultiSwitchProxy(SwitchEntity):
     def __init__(self, entry, device_name, source_entity_id):
         self._source_entity_id = source_entity_id
         self._attr_unique_id = f"{entry.entry_id}:{source_entity_id}"
+
+        # Important: the virtual entity must not get the same entity_id as
+        # the source switch. Otherwise Home Assistant creates the device
+        # but rejects the proxy entity because its entity_id already exists.
+        source_object_id = source_entity_id.split(".", 1)[1]
+        safe_object_id = "".join(
+            ch if ch.isalnum() or ch == "_" else "_"
+            for ch in source_object_id.lower()
+        )
+        self.entity_id = (
+            f"switch.multi_switch_{safe_object_id}"
+        )
+
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=device_name,
